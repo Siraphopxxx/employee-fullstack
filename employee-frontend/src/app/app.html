@@ -1,0 +1,52 @@
+@if (isAuthPage()) {
+  <router-outlet />
+} @else {
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">
+            <i class="pi pi-briefcase"></i>
+          </span>
+          <span class="logo-text">EmpDirectory</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        @for (link of navLinks; track link.route) {
+          <a
+            [routerLink]="link.route"
+            routerLinkActive="nav-link-active"
+            class="nav-link"
+          >
+            <i [class]="link.icon"></i>
+            <span>{{ link.label }}</span>
+          </a>
+        }
+      </nav>
+
+      <div class="sidebar-footer">
+        @if (currentUser()) {
+          <div class="user-info">
+            <div class="user-avatar">{{ getInitials() }}</div>
+            <div class="user-details">
+              <span class="user-name">Employee</span>
+              <span class="user-email">{{ currentUser()!.email }}</span>
+            </div>
+          </div>
+          <button class="logout-btn" (click)="logout()" title="Logout">
+            <i class="pi pi-sign-out"></i>
+          </button>
+        }
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="fade-in">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+}

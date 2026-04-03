@@ -1,0 +1,28 @@
+# ─── Global / IDE ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log
+
+# ─── Backend (Go) ──────────────────────────────────────────
+employee-backend/.env
+employee-backend/bin/
+employee-backend/uploads/*
+!employee-backend/uploads/.gitkeep
+
+# ─── Frontend (Angular) ────────────────────────────────────
+employee-frontend/node_modules/
+employee-frontend/.angular/
+employee-frontend/dist/
+employee-frontend/tmp/
+employee-frontend/out-tsc/
+employee-frontend/bazel-out/
+employee-frontend/.sass-cache/
+employee-frontend/connect.lock
+employee-frontend/coverage/
+employee-frontend/libpeerconnection.log
+employee-frontend/testem.log
+employee-frontend/typings
+employee-frontend/__screenshots__/

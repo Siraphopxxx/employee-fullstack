@@ -1,0 +1,76 @@
+<p-toast />
+<div class="auth-page">
+  <div class="auth-card">
+    <!-- Brand -->
+    <div class="auth-brand">
+      <div class="brand-icon"><i class="pi pi-briefcase"></i></div>
+      <h1 class="brand-name">EmpDirectory</h1>
+    </div>
+
+    <div class="auth-header">
+      <h2>Welcome back</h2>
+      <p>Sign in to your account</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form" id="login-form">
+      <!-- Email -->
+      <div class="field">
+        <label for="login-email">Email address</label>
+        <input
+          id="login-email"
+          type="email"
+          pInputText
+          formControlName="email"
+          placeholder="you@example.com"
+          [class.ng-invalid]="email.touched && email.invalid"
+        />
+        @if (email.touched && email.hasError('required')) {
+          <small class="field-error">Email is required</small>
+        } @else if (email.touched && email.hasError('email')) {
+          <small class="field-error">Invalid email format</small>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <label for="login-password">Password</label>
+        <p-password
+          id="login-password"
+          formControlName="password"
+          placeholder="Enter your password"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+          [class.ng-invalid]="password.touched && password.invalid"
+        />
+        @if (password.touched && password.hasError('required')) {
+          <small class="field-error">Password is required</small>
+        }
+      </div>
+
+      <!-- Error -->
+      @if (errorMessage()) {
+        <div class="alert-error">
+          <i class="pi pi-exclamation-circle"></i>
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Submit -->
+      <p-button
+        id="login-submit"
+        type="submit"
+        label="Sign In"
+        icon="pi pi-sign-in"
+        styleClass="w-full"
+        [loading]="loading()"
+      />
+    </form>
+
+    <div class="auth-footer">
+      Don't have an account?
+      <a routerLink="/register" id="go-to-register">Create one</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,255 @@
+<p-toast />
+<p-confirmdialog />
+
+<div class="page-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-title-area">
+      <h1 class="page-title">Employees</h1>
+      <span class="page-subtitle">
+        {{ filteredCount() }} of {{ totalCount() }} employees
+      </span>
+    </div>
+    <a routerLink="/employees/new" class="btn-add-employee">
+      <i class="pi pi-plus"></i>
+      Add Employee
+    </a>
+  </div>
+
+  <!-- Filters Bar -->
+  <div class="filters-bar">
+    <!-- Search -->
+    <div class="search-wrapper">
+      <i class="pi pi-search search-icon"></i>
+      <input
+        id="employee-search"
+        type="text"
+        pInputText
+        placeholder="Search by name, email, position…"
+        [value]="searchQuery()"
+        (input)="onSearch($any($event.target).value)"
+        class="search-input"
+      />
+    </div>
+
+    <!-- Department filter -->
+    <p-select
+      id="filter-department"
+      [options]="departmentOptions"
+      [(ngModel)]="selectedDepartment"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="All Departments"
+      styleClass="filter-select"
+      (onChange)="onFilterChange()"
+    />
+
+    <!-- Status filter -->
+    <p-select
+      id="filter-status"
+      [options]="statusOptions"
+      [(ngModel)]="selectedStatus"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="All Status"
+      styleClass="filter-select"
+      (onChange)="onFilterChange()"
+    />
+
+    <!-- Clear -->
+    @if (hasActiveFilters()) {
+      <p-button
+        id="clear-filters"
+        label="Clear"
+        icon="pi pi-times"
+        severity="secondary"
+        [outlined]="true"
+        size="small"
+        (onClick)="clearFilters()"
+      />
+    }
+
+    <!-- View toggle -->
+    <div class="view-toggle">
+      <button
+        id="view-table"
+        class="toggle-btn"
+        [class.toggle-active]="viewMode() === 'table'"
+        (click)="setView('table')"
+        title="Table view"
+      >
+        <i class="pi pi-table"></i>
+      </button>
+      <button
+        id="view-grid"
+        class="toggle-btn"
+        [class.toggle-active]="viewMode() === 'grid'"
+        (click)="setView('grid')"
+        title="Grid view"
+      >
+        <i class="pi pi-th-large"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  @if (employees().length === 0) {
+    <div class="empty-state">
+      <i class="pi pi-users empty-icon"></i>
+      <p>No employees found</p>
+      <small>Try adjusting your search or filters</small>
+    </div>
+  }
+
+  <!-- ─── TABLE VIEW ─────────────────────────────────── -->
+  @if (viewMode() === 'table' && employees().length > 0) {
+    <div class="table-wrapper card fade-in">
+      <p-table
+        id="employees-table"
+        [value]="employees()"
+        [paginator]="false"
+        [tableStyle]="{ 'min-width': '700px' }"
+        styleClass="p-datatable-gridlines-none"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Employee</th>
+            <th>Department</th>
+            <th>Position</th>
+            <th>Status</th>
+            <th>Join Date</th>
+            <th style="width: 120px; text-align: center">Actions</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-emp>
+          <tr class="emp-row" (click)="router.navigate(['/employees', emp.id])" style="cursor:pointer">
+            <td>
+              <div class="emp-cell">
+                @if (emp.avatar) {
+                  <img [src]="emp.avatar" [alt]="getFullName(emp)" class="emp-avatar-img" />
+                } @else {
+                  <div class="emp-initials" [style.background]="getDeptColor(emp.department)">
+                    {{ getInitials(emp) }}
+                  </div>
+                }
+                <div class="emp-info">
+                  <span class="emp-name">{{ getFullName(emp) }}</span>
+                  <span class="emp-email">{{ emp.email }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="dept-pill" [style.background]="getDeptColor(emp.department) + '18'" [style.color]="getDeptColor(emp.department)">
+                {{ emp.department }}
+              </span>
+            </td>
+            <td class="position-cell">{{ emp.position }}</td>
+            <td>
+              <span [class]="emp.status === 'active' ? 'badge-active' : 'badge-inactive'">
+                {{ emp.status | titlecase }}
+              </span>
+            </td>
+            <td class="date-cell">{{ emp.joinDate | date:'MMM d, y' }}</td>
+            <td (click)="$event.stopPropagation()">
+              <div class="action-btns">
+                <a [routerLink]="['/employees', emp.id, 'edit']">
+                  <p-button
+                    icon="pi pi-pencil"
+                    severity="secondary"
+                    [rounded]="true"
+                    [text]="true"
+                    size="small"
+                    pTooltip="Edit"
+                  />
+                </a>
+                <p-button
+                  icon="pi pi-trash"
+                  severity="danger"
+                  [rounded]="true"
+                  [text]="true"
+                  size="small"
+                  pTooltip="Delete"
+                  (onClick)="confirmDelete(emp)"
+                />
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  }
+
+  <!-- ─── GRID VIEW ──────────────────────────────────── -->
+  @if (viewMode() === 'grid' && employees().length > 0) {
+    <div class="emp-grid fade-in">
+      @for (emp of employees(); track emp.id) {
+        <div
+          class="emp-card card"
+          (click)="router.navigate(['/employees', emp.id])"
+        >
+          <!-- Department accent bar -->
+          <div class="card-accent" [style.background]="getDeptColor(emp.department)"></div>
+
+          <div class="card-body">
+            <div class="card-avatar-area">
+              @if (emp.avatar) {
+                <img [src]="emp.avatar" [alt]="getFullName(emp)" class="card-avatar-img" />
+              } @else {
+                <div class="card-initials" [style.background]="getDeptColor(emp.department)">
+                  {{ getInitials(emp) }}
+                </div>
+              }
+              <span [class]="emp.status === 'active' ? 'badge-active' : 'badge-inactive'">
+                {{ emp.status | titlecase }}
+              </span>
+            </div>
+
+            <div class="card-info">
+              <h3 class="card-name">{{ getFullName(emp) }}</h3>
+              <p class="card-position">{{ emp.position }}</p>
+              <span class="dept-pill" [style.background]="getDeptColor(emp.department) + '18'" [style.color]="getDeptColor(emp.department)">
+                {{ emp.department }}
+              </span>
+            </div>
+
+            <div class="card-meta">
+              <span><i class="pi pi-envelope"></i> {{ emp.email }}</span>
+              <span><i class="pi pi-phone"></i> {{ emp.phone }}</span>
+            </div>
+          </div>
+
+          <div class="card-actions" (click)="$event.stopPropagation()">
+            <a [routerLink]="['/employees', emp.id, 'edit']">
+              <p-button
+                icon="pi pi-pencil"
+                label="Edit"
+                severity="secondary"
+                size="small"
+                [text]="true"
+              />
+            </a>
+            <p-button
+              icon="pi pi-trash"
+              severity="danger"
+              size="small"
+              [text]="true"
+              (onClick)="confirmDelete(emp)"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Standalone Paginator (works for both Grid & Table) -->
+  @if (totalCount() > 0) {
+    <p-paginator
+      [rows]="limit()"
+      [totalRecords]="totalCount()"
+      [rowsPerPageOptions]="[10, 25, 50]"
+      (onPageChange)="onPageChange($event)"
+      styleClass="custom-paginator"
+    ></p-paginator>
+  }
+</div>

@@ -1,0 +1,113 @@
+<p-toast />
+<p-confirmdialog />
+
+<div class="page-container">
+  @if (notFound()) {
+    <div class="not-found">
+      <i class="pi pi-user" style="font-size:48px; color:var(--surface-300)"></i>
+      <h2>Employee not found</h2>
+      <a routerLink="/employees">
+        <p-button label="Back to list" icon="pi pi-arrow-left" severity="secondary" />
+      </a>
+    </div>
+  }
+
+  @if (employee()) {
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a routerLink="/employees" class="breadcrumb-link">
+        <i class="pi pi-arrow-left"></i> Employees
+      </a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">{{ getFullName() }}</span>
+    </div>
+
+    <div class="detail-layout">
+      <!-- Profile Card -->
+      <div class="profile-card card">
+        <div class="profile-banner" [style.background]="getDeptColor() + '22'"></div>
+        <div class="profile-content">
+          <div class="profile-avatar-wrap">
+            @if (employee()!.avatar) {
+              <img [src]="employee()!.avatar" [alt]="getFullName()" class="profile-avatar" />
+            } @else {
+              <div class="profile-initials" [style.background]="getDeptColor()">
+                {{ getInitials() }}
+              </div>
+            }
+          </div>
+
+          <h2 class="profile-name">{{ getFullName() }}</h2>
+          <p class="profile-position">{{ employee()!.position }}</p>
+
+          <span
+            class="dept-badge"
+            [style.background]="getDeptColor() + '18'"
+            [style.color]="getDeptColor()"
+          >
+            {{ employee()!.department }}
+          </span>
+
+          <div class="profile-status-row">
+            <span [class]="employee()!.status === 'active' ? 'badge-active' : 'badge-inactive'">
+              {{ employee()!.status | titlecase }}
+            </span>
+          </div>
+
+          @if (employee()!.bio) {
+            <p class="profile-bio">{{ employee()!.bio }}</p>
+          }
+
+          <div class="profile-actions">
+            <a [routerLink]="['/employees', employee()!.id, 'edit']" class="btn-edit-profile">
+              <i class="pi pi-pencil"></i> Edit Profile
+            </a>
+            <button class="btn-delete-profile" (click)="confirmDelete()" title="Delete employee">
+              <i class="pi pi-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Card -->
+      <div class="info-card card">
+        <h3 class="info-title">Contact & Details</h3>
+        <p-divider />
+
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label"><i class="pi pi-envelope"></i> Email</span>
+            <a [href]="'mailto:' + employee()!.email" class="info-value link-value">
+              {{ employee()!.email }}
+            </a>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label"><i class="pi pi-phone"></i> Phone</span>
+            <span class="info-value">{{ employee()!.phone }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label"><i class="pi pi-building"></i> Department</span>
+            <span class="info-value">{{ employee()!.department }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label"><i class="pi pi-briefcase"></i> Position</span>
+            <span class="info-value">{{ employee()!.position }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label"><i class="pi pi-calendar"></i> Join Date</span>
+            <span class="info-value">{{ employee()!.joinDate | date:'MMMM d, y' }}</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label"><i class="pi pi-id-card"></i> Employee ID</span>
+            <span class="info-value id-chip">#{{ employee()!.id }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

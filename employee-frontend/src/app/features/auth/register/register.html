@@ -1,0 +1,153 @@
+<p-toast />
+<div class="auth-page">
+  <div class="auth-card">
+    <!-- Brand -->
+    <div class="auth-brand">
+      <div class="brand-icon"><i class="pi pi-briefcase"></i></div>
+      <h1 class="brand-name">EmpDirectory</h1>
+    </div>
+
+    <div class="auth-header">
+      <h2>Create account</h2>
+      <p>Join the employee directory</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form" id="register-form">
+      <!-- Name Row -->
+      <div class="field-row">
+        <div class="field">
+          <label for="reg-firstName">First name</label>
+          <input
+            id="reg-firstName"
+            type="text"
+            pInputText
+            formControlName="firstName"
+            placeholder="Alice"
+            [class.ng-invalid]="firstName.touched && firstName.invalid"
+          />
+          @if (firstName.touched && firstName.hasError('required')) {
+            <small class="field-error">Required</small>
+          } @else if (firstName.touched && firstName.hasError('minlength')) {
+            <small class="field-error">Min 2 characters</small>
+          }
+        </div>
+        <div class="field">
+          <label for="reg-lastName">Last name</label>
+          <input
+            id="reg-lastName"
+            type="text"
+            pInputText
+            formControlName="lastName"
+            placeholder="Smith"
+            [class.ng-invalid]="lastName.touched && lastName.invalid"
+          />
+          @if (lastName.touched && lastName.hasError('required')) {
+            <small class="field-error">Required</small>
+          }
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <label for="reg-email">Email address</label>
+        <input
+          id="reg-email"
+          type="email"
+          pInputText
+          formControlName="email"
+          placeholder="you@example.com"
+          [class.ng-invalid]="email.touched && email.invalid"
+        />
+        @if (email.touched && email.hasError('required')) {
+          <small class="field-error">Email is required</small>
+        } @else if (email.touched && email.hasError('email')) {
+          <small class="field-error">Invalid email format</small>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <label for="reg-password">Password</label>
+        <p-password
+          id="reg-password"
+          formControlName="password"
+          placeholder="Create a strong password"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+        />
+        <!-- Strength bar -->
+        @if (password.value) {
+          <div class="strength-bar">
+            @for (i of [1,2,3,4]; track i) {
+              <div
+                class="strength-segment"
+                [style.background]="i <= passwordStrength() ? strengthColor() : '#e2e8f0'"
+              ></div>
+            }
+          </div>
+          <div class="strength-label" [style.color]="strengthColor()">
+            {{ strengthLabel() }}
+          </div>
+          <!-- Hints -->
+          <ul class="pw-hints">
+            @for (hint of passwordHints(); track hint.label) {
+              <li [class.hint-ok]="hint.ok" [class.hint-fail]="!hint.ok">
+                <i [class]="hint.ok ? 'pi pi-check' : 'pi pi-times'"></i>
+                {{ hint.label }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="field">
+        <label for="reg-confirm">Confirm password</label>
+        <p-password
+          id="reg-confirm"
+          formControlName="confirmPassword"
+          placeholder="Repeat your password"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+          [class.ng-invalid]="confirmPassword.touched && (confirmPassword.invalid || form.hasError('passwordMismatch'))"
+        />
+        @if (confirmPassword.touched && form.hasError('passwordMismatch')) {
+          <small class="field-error">Passwords do not match</small>
+        }
+      </div>
+
+      <!-- Error / Success -->
+      @if (errorMessage()) {
+        <div class="alert-error">
+          <i class="pi pi-exclamation-circle"></i>
+          {{ errorMessage() }}
+        </div>
+      }
+      @if (successMessage()) {
+        <div class="alert-success">
+          <i class="pi pi-check-circle"></i>
+          {{ successMessage() }}
+        </div>
+      }
+
+      <!-- Submit -->
+      <p-button
+        id="register-submit"
+        type="submit"
+        label="Create Account"
+        icon="pi pi-user-plus"
+        styleClass="w-full"
+        [loading]="loading()"
+      />
+    </form>
+
+    <div class="auth-footer">
+      Already have an account?
+      <a routerLink="/login" id="go-to-login">Sign in</a>
+    </div>
+  </div>
+</div>

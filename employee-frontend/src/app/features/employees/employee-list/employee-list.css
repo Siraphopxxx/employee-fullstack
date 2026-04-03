@@ -1,0 +1,338 @@
+/* ─── Page Header ─────────────────────────────────────────── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--surface-900);
+  margin: 0;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--surface-500);
+  margin-top: 2px;
+  display: block;
+}
+
+/* ─── Filters Bar ─────────────────────────────────────────── */
+.filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.search-wrapper {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--surface-400);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 40px;
+  padding-left: 2.25rem !important;
+}
+
+:deep(.filter-select) {
+  min-width: 160px;
+  height: 40px;
+  display: flex !important;
+  align-items: center !important;
+}
+
+:deep(.filter-select .p-select-label) {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* ─── View Toggle ─────────────────────────────────────────── */
+.view-toggle {
+  display: flex;
+  border: 1.5px solid var(--surface-200);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-left: auto;
+}
+
+.toggle-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--surface-500);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  font-size: 14px;
+}
+
+.toggle-btn:hover {
+  background: var(--surface-100);
+  color: var(--surface-700);
+}
+
+.toggle-active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.toggle-active:hover {
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+/* ─── Empty State ─────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--surface-500);
+}
+
+.empty-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 16px;
+  color: var(--surface-300);
+}
+
+.empty-state p {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.empty-state small {
+  font-size: 13px;
+}
+
+/* ─── Table ───────────────────────────────────────────────── */
+.table-wrapper {
+  overflow: hidden;
+}
+
+/* Make PrimeNG table rows taller and less cramped */
+:deep(.p-datatable .p-datatable-tbody > tr > td) {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+:deep(.p-datatable .p-datatable-thead > tr > th) {
+  padding: 12px 16px;
+}
+
+.emp-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.emp-avatar-img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.emp-initials {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.emp-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.emp-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--surface-800);
+}
+
+.emp-email {
+  font-size: 12px;
+  color: var(--surface-500);
+}
+
+.dept-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.position-cell {
+  font-size: 13px;
+  color: var(--surface-700);
+}
+
+.date-cell {
+  font-size: 13px;
+  color: var(--surface-500);
+}
+
+.action-btns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.emp-row:hover td {
+  background: var(--surface-50);
+}
+
+/* ─── Grid ────────────────────────────────────────────────── */
+.emp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.emp-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.emp-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.card-body {
+  padding: 20px;
+  padding-top: 22px;
+}
+
+.card-avatar-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.card-avatar-img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--surface-200);
+}
+
+.card-initials {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.card-info {
+  margin-bottom: 14px;
+}
+
+.card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--surface-900);
+  margin: 0 0 2px;
+}
+
+.card-position {
+  font-size: 13px;
+  color: var(--surface-500);
+  margin: 0 0 8px;
+}
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--surface-500);
+  border-top: 1px solid var(--surface-100);
+  padding-top: 12px;
+}
+
+.card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-meta i {
+  font-size: 11px;
+  color: var(--surface-400);
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 8px 16px 16px;
+  border-top: 1px solid var(--surface-100);
+}
+
+/* ─── Paginator ───────────────────────────────────────────── */
+:deep(.custom-paginator.p-paginator) {
+  margin-top: 24px;
+  background: var(--surface-0);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--surface-200);
+  padding: 8px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: center;
+}
